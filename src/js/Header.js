@@ -114,6 +114,7 @@ class Header {
   }
 
   startClock() {
+    if (!this.$hour || !this.$minute || !this.$ampm) return;
     this.updateTime();
     const now = new Date();
     const untilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();

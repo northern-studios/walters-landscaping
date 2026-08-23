@@ -177,7 +177,7 @@ class Loader {
   loadHome() {
     const videoPromise = this.$video ? this.loadVideo() : this.$still && this.loadStill();
 
-    const intro = gsap.timeline({ delay: 0.25 });
+    const intro = gsap.timeline({ delay: 0.08 });
     const reveal = gsap.timeline({
       paused: true,
       onComplete: () => {
@@ -223,7 +223,7 @@ class Loader {
       .to([this.$loading, this.$counter], { yPercent: 0, ease: 'expo.out', duration: 1.2, stagger: 0.075 }, '<=+0.1')
       .to(
         this.$counter,
-        { textContent: '100%', snap: { textContent: 1 }, ease: 'gl.fastInOut', duration: 3 },
+        { textContent: '100%', snap: { textContent: 1 }, ease: 'gl.fastInOut', duration: 1.6 },
         '<'
       )
       .call(
@@ -232,7 +232,7 @@ class Loader {
           else reveal.play();
         },
         [],
-        G.isMobile ? '<20%' : '<70%'
+        G.isMobile ? '<15%' : '<40%'
       );
 
     intro.call(
